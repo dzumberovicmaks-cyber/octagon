@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Octagon Career</title>
+<style>
+:root{--bg:#0a0a0c;--text:#f2f2f4;--muted:#8d8d99;--red:#d20a0a;--blue:#1b5fd1;--gold:#e8b931;--line:#2a2a33;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:repeating-linear-gradient(45deg,#ffffff07 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,#ffffff07 0 2px,transparent 2px 14px),radial-gradient(ellipse at top,#2e0b0b,var(--bg) 65%);background-attachment:fixed;color:var(--text);font-family:"Arial Narrow",Impact,"Helvetica Neue",system-ui,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:14px 12px 30px}
+h1,h2{margin:6px 0 10px;text-transform:uppercase;font-style:italic;letter-spacing:1px}
+.gold,h1 span{color:var(--gold)}
+.card{background:linear-gradient(180deg,#1d1d25,#111115);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:4px;padding:12px;margin-bottom:10px}
+.btn{display:block;width:100%;padding:13px;margin-top:8px;border:1px solid #3a3a46;border-radius:3px;background:linear-gradient(180deg,#2a2a34,#1b1b22);color:var(--text);font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn.main{background:linear-gradient(180deg,#e01212,#8f0707);border:0;font-size:18px}
+.btn.off{opacity:.3;pointer-events:none}
+.btn.sel{background:var(--red);border-color:var(--red)}
+.chip{display:inline-block;width:auto;padding:8px 12px;margin:4px 5px 0 0;font-size:13px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g2 .btn{margin-top:0;font-size:13px}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid var(--line);margin:4px 6px 0 0;cursor:pointer}
+.sw.sel{border-color:#fff}
+.lbl{color:var(--muted);font-size:12px;margin-top:12px;text-transform:uppercase}
+input{width:100%;padding:12px;border-radius:3px;border:1px solid var(--line);background:#0c0c10;color:var(--text);font-size:16px;margin-top:6px}
+.center{text-align:center}
+.row{display:flex;gap:10px;align-items:center}
+.bar{height:9px;background:#2a2a33;margin:3px 0 7px;transform:skewX(-12deg);overflow:hidden}
+.bar i{display:block;height:100%}
+.top{display:flex;justify-content:space-between;font-size:14px;margin-top:3px}
+.tag{display:inline-block;background:var(--red);padding:2px 12px;transform:skewX(-12deg);font-weight:800;text-transform:uppercase;font-size:13px}
+.msg{color:var(--gold);min-height:20px;margin:6px 0}
+small{opacity:.6;font-weight:400}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var $=function(i){return document.getElementById(i)},R=Math.random,ri=function(a,b){return a+Math.floor(R()*(b-a+1))},cl=function(v,a,b){return Math.max(a,Math.min(b,v))};
+var SK=["#f1c8a0","#d9a574","#b07a4f","#8a5a35","#5a3a22"],DK=["#c79c76","#b0804f","#8a5b34","#684122","#3e2514"],HC=["#1a1a1a","#5a3a1a","#c9a227","#b5341a","#d8d8d8"],SC=["#d20a0a","#1b5fd1","#18a24a","#e8b931","#7a2bd2","#f2f2f4"];
+var HS=["Лысый","Короткие","Ирокез","Афро"],WC=["Лёгкий (70 кг)","Полусредний (77 кг)","Средний (84 кг)","Тяжёлый (120 кг)"];
+var STY=[["Ударник",{str:10,kick:8}],["Борец",{wr:12,def:3}],["Джиу-джитсу",{bjj:12,def:4}],["Универсал",{str:4,kick:4,wr:4,bjj:4}]];
+var S6=["str","kick","wr","bjj","cdo","def"],NM={str:"Бокс",kick:"Лоу-кики",wr:"Борьба",bjj:"Джиу-джитсу",cdo:"Кардио",def:"Защита"},COL={str:"#d20a0a",kick:"#e8742b",wr:"#1b5fd1",bjj:"#7a2bd2",cdo:"#18a24a",def:"#e8b931"};
+var SB=[{str:10,kick:10,wr:-8,bjj:-8},{wr:12,def:2,str:-6,kick:-6},{bjj:14,wr:4,str:-6,kick:-6},{str:3,kick:3,wr:3,bjj:3}];
+var DIV=[
+"Ислам Махачев:1,Илия Топурия:0,Арман Царукян:1,Чарльз Оливейра:2,Джастин Гэтжи:0,Макс Холлоуэй:0,Дастин Порье:3,Матеуш Гамрот:1,Рафаэль Фиджиев:0,Дэн Хукер:0,Пэдди Пимблетт:3,Майкл Чендлер:0,Бенил Дариуш:2,Ренато Мойкано:2,Тони Фергюсон:3",
+"Джек Делла Маддалена:0,Белал Мухаммад:1,Шавкат Рахмонов:3,Леон Эдвардс:3,Камару Усман:1,Иэн Гарри:0,Колби Ковингтон:1,Шон Брэди:2,Гилберт Бёрнс:2,Майкл Моралес:0,Джоакин Бакли:0,Карлос Пратес:0,Стефен Томпсон:0,Джефф Нил:0,Висенте Люке:3",
+"Хамзат Чимаев:1,Дрикус дю Плесси:3,Исраэль Адесанья:0,Шон Стрикленд:0,Нассурдин Имавов:0,Роберт Уиттакер:3,Кайо Борральо:3,Рейнир де Риддер:2,Джаред Каннонье:0,Брендан Аллен:2,Энтони Эрнандес:1,Пауло Коста:0,Марвин Веттори:1,Роман Долидзе:0,Крис Уайдман:1",
+"Том Аспиналл:3,Джон Джонс:3,Сириль Ган:0,Александр Волков:0,Кёртис Блэйдс:1,Сергей Павлович:0,Жайлтон Алмейда:2,Стипе Миочич:3,Деррик Льюис:0,Вальдо Кортес-Акоста:0,Александр Романов:1,Марчин Тыбура:2,Сергей Спивак:1,Жаирзиньо Розенстрайк:0,Тай Туивасса:0"];
+var FN=["Иван","Карлос","Тони","Маркус","Ахмед","Лукас"],LN=["Волков","Сильва","Кроуфорд","Хан","Ортега","Блэк"];
+var EV=[
+["Спарринг-партнёр предлагает жёсткий спарринг.",[["Согласиться",{str:3,def:2,en:-25}],["Отказаться",{en:5}]]],
+["Блогер вызвал тебя на словесную дуэль.",[["Ответить жёстко",{hype:12,en:-10}],["Игнорировать",{en:5}]]],
+["Спонсор предлагает контракт.",[["Взять деньги",{money:400,hype:-5}],["Отказаться ради имиджа",{hype:10}]]],
+["Тренер зовёт на раннее кардио.",[["Бежим!",{cdo:4,en:-20}],["Поспать",{en:25}]]],
+["Лёгкая травма колена.",[["Лечиться",{money:-200,en:10}],["Терпеть",{en:-15,wr:2}]]],
+["Приехал топовый тренер по грэпплингу.",[["Поработать с ним",{wr:3,bjj:3,en:-25}],["Пропустить",{en:5}]]],
+["Кикбоксёр зовёт на открытую тренировку.",[["Идти",{kick:4,str:2,en:-20}],["Отказаться",{en:5}]]]
+];
+var G=null,C={name:"",nick:"",sk:1,hs:1,hc:0,bd:0,sh:0,gl:1,sty:0,wc:0},F=null,M="",E=null;
+try{G=JSON.parse(localStorage.getItem("oc3"))}catch(e){}
+function save(){try{localStorage.setItem("oc3",JSON.stringify(G))}catch(e){}}
+function hs(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function lookOf(n){var h=hs(n);return{sk:h%5,hs:(h>>3)%4,hc:(h>>5)%5,bd:(h>>7)%2,sh:(h>>8)%6,gl:(h>>11)%6}}
+function av(a,s){
+  var k=SK[a.sk],d=DK[a.sk],c=HC[a.hc],g=SC[a.gl],sh=SC[a.sh],u='url(#k'+a.sk+')';
+  var o='<svg viewBox="0 0 100 150" width="'+s+'"><defs><linearGradient id="k'+a.sk+'" x1="0" x2="1"><stop offset="0" stop-color="'+k+'"/><stop offset="1" stop-color="'+d+'"/></linearGradient></defs>';
+  if(a.hs===3)o+='<circle cx="50" cy="22" r="22" fill="'+c+'"/>';
+  o+='<path d="M33 106l-4 40h15l4-40zM67 106l4 40H56l-4-40z" fill="'+u+'"/><path d="M26 48q24-9 48 0l-4 44H30z" fill="'+u+'"/>';
+  o+='<path d="M50 54v36M35 62q15 9 30 0M42 74h16M43 82h14" stroke="'+d+'" stroke-width="1.6" fill="none" opacity=".7"/>';
+  o+='<path d="M30 90h40l5 28H52l-2-12-2 12H25z" fill="'+sh+'"/><rect x="30" y="90" width="40" height="5" fill="#fff" opacity=".85"/>';
+  o+='<path d="M28 52Q12 64 24 40M72 52Q88 64 76 40" stroke="'+k+'" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="24" cy="38" r="10" fill="'+g+'"/><circle cx="76" cy="38" r="10" fill="'+g+'"/><circle cx="21" cy="34" r="3" fill="#fff" opacity=".35"/><circle cx="73" cy="34" r="3" fill="#fff" opacity=".35"/>';
+  o+='<rect x="44" y="38" width="12" height="12" fill="'+d+'"/><ellipse cx="50" cy="27" rx="15" ry="17" fill="'+u+'"/>';
+  if(a.hs===1)o+='<path d="M35 24q1-17 15-17t15 17q-5-8-15-8t-15 8z" fill="'+c+'"/>';
+  if(a.hs===2)o+='<path d="M46 6h8l1 16h-10z" fill="'+c+'"/>';
+  if(a.bd)o+='<path d="M36 30q14 26 28 0v8q-14 14-28 0z" fill="'+c+'" opacity=".85"/>';
+  return o+'<path d="M41 22h6M53 22h6" stroke="#222" stroke-width="2"/><circle cx="44" cy="27" r="1.8" fill="#111"/><circle cx="56" cy="27" r="1.8" fill="#111"/><path d="M45 37h10" stroke="#611" stroke-width="1.5"/></svg>';
+}
+function lv(v){return v<40?"Любитель":v<60?"Профи":v<80?"Элита":"Легенда"}
+function bar(k,v){return '<div class="top"><span>'+NM[k]+' <small>'+lv(v)+'</small></span><b>'+Math.round(v)+'</b></div><div class="bar"><i style="width:'+v+'%;background:'+COL[k]+'"></i></div>'}
+function sw(k,arr){return arr.map(function(c,i){return '<button class="sw'+(C[k]===i?' sel':'')+'" style="background:'+c+'" onclick="setC(\''+k+'\','+i+')"></button>'}).join("")}
+function tb(k,arr){return arr.map(function(t,i){return '<button class="btn chip'+(C[k]===i?' sel':'')+'" onclick="setC(\''+k+'\','+i+')">'+(Array.isArray(t)?t[0]:t)+'</button>'}).join("")}
+function setC(k,v){C[k]=v;render()}
+function render(){G?hub():create()}
+function create(){
+  $("app").innerHTML='<h1>OCTAGON <span>CAREER</span></h1><div class="card center">'+av(C,150)+'</div><div class="card"><div class="lbl">Имя</div><input maxlength="14" value="'+C.name+'" oninput="C.name=this.value"><div class="lbl">Прозвище</div><input maxlength="16" value="'+C.nick+'" oninput="C.nick=this.value">'+
+  '<div class="lbl">Весовая категория</div>'+tb("wc",WC)+'<div class="lbl">Стиль боя</div>'+tb("sty",STY)+'<div class="lbl">Цвет кожи</div>'+sw("sk",SK)+'<div class="lbl">Причёска</div>'+tb("hs",HS)+'<div class="lbl">Цвет волос</div>'+sw("hc",HC)+
+  '<div class="lbl">Борода</div>'+tb("bd",["Нет","Есть"])+'<div class="lbl">Шорты</div>'+sw("sh",SC)+'<div class="lbl">Перчатки</div>'+sw("gl",SC)+'</div><button class="btn main" onclick="begin()">Начать карьеру</button>';
+}
+function mkT(wc){
+  var t=DIV[wc].split(",").map(function(e,i){var p=e.split(":"),b=30+(15-i)*3.2+(i===0?4:0),s={};S6.forEach(function(k){s[k]=b+ri(-5,5)});var x=SB[+p[1]];for(var k in x)s[k]+=x[k];
+    return{n:p[0],sty:+p[1],rank:i,s:s,w:ri(10,24),l:ri(0,7),look:lookOf(p[0])}});
+  t.push({me:1});return t;
+}
+function renum(){G.t.forEach(function(e,i){if(e.me){G.rank=i===0?1:i;G.champ=i===0?1:0}else e.rank=i})}
+function news(t){G.news.unshift(t);if(G.news.length>12)G.news.pop()}
+function begin(){
+  G={name:C.name.trim()||"Боец",nick:C.nick.trim(),look:{sk:C.sk,hs:C.hs,hc:C.hc,bd:C.bd,sh:C.sh,gl:C.gl},st:{},en:100,hype:0,money:300,w:0,l:0,camp:5,coach:0,medic:0,wc:C.wc,dfs:0,news:[],t:mkT(C.wc),rank:15,champ:0};
+  S6.forEach(function(k){G.st[k]=28});var b=STY[C.sty][1];for(var k in b)G.st[k]+=b[k];
+  renum();news("Ты дебютируешь в UFC, дивизион: "+WC[C.wc]+".");M="Добро пожаловать в UFC! Первый бой через 5 действий.";save();render();
+}
+function hub(){
+  var rk=G.champ?'<span class="gold">ЧЕМПИОН (защит: '+(G.dfs||0)+')</span>':'Рейтинг <span class="gold">#'+G.rank+'</span>';
+  var h='<div class="card"><div class="row">'+av(G.look,90)+'<div><h2 style="margin:0">'+G.name+'</h2><div style="color:var(--muted)">'+(G.nick?'«'+G.nick+'»':'')+'</div><div>'+WC[G.wc]+' · '+rk+'</div><div>Рекорд: '+G.w+'-'+G.l+'</div></div></div><div class="top" style="margin-top:8px"><span>💰 '+G.money+'</span><span>🔥 Хайп '+G.hype+'</span></div></div>';
+  h+='<div class="card">';S6.forEach(function(k){h+=bar(k,G.st[k])});
+  h+='<div class="top"><span>⚡ Энергия</span><b>'+G.en+'</b></div><div class="bar"><i style="width:'+G.en+'%;background:#fff"></i></div></div><div class="msg">'+M+'</div>';
+  if(G.camp<=0)h+='<button class="btn main" onclick="fightStart()">🥊 Вечер боя</button>';
+  else{
+    h+='<div class="lbl">До боя действий: <b class="gold">'+G.camp+'</b></div><div class="g2" style="margin-top:6px">';
+    S6.forEach(function(k){h+='<button class="btn'+(G.en<20?' off':'')+'" onclick="train(\''+k+'\')">'+NM[k]+'</button>'});
+    h+='</div><button class="btn" onclick="rest()">😴 Отдых</button><button class="btn" onclick="promo()">📣 Пиар и соцсети</button>';
+  }
+  h+='<div class="g2" style="margin-top:14px"><button class="btn" onclick="showRank()">📊 Рейтинг</button><button class="btn" onclick="showNews()">📰 Новости</button></div><div class="lbl">Магазин</div><div class="g2"><button class="btn'+(G.coach||G.money<800?' off':'')+'" onclick="buy(\'coach\',800)">Тренер '+(G.coach?'✔':'800')+'</button><button class="btn'+(G.medic||G.money<600?' off':'')+'" onclick="buy(\'medic\',600)">Медик '+(G.medic?'✔':'600')+'</button></div>';
+  $("app").innerHTML=h+'<button class="btn" style="margin-top:18px;color:var(--muted)" onclick="resetAll()">Новая карьера</button>';
+}
+function gossip(){var f=G.t[ri(0,14)];if(f.me)return;var T=[f.n+" заявил, что хочет бой с тобой",f.n+" готовится к бою на сборах","Эксперты называют "+f.n+" главным претендентом на пояс",f.n+" успешно прошёл взвешивание"];news(T[ri(0,3)])}
+function nextAct(msg){G.camp--;if(R()<.35)gossip();save();if(G.camp>0&&R()<.4){evShow()}else{M=msg;render()}}
+function train(k){if(G.en<20)return;var g=Math.round(ri(2,4)*(G.coach?1.5:1)),c=R()<.15;if(c)g*=2;G.st[k]=cl(G.st[k]+g,0,100);G.en-=20;nextAct((c?"Отличная тренировка! ":"")+NM[k]+" +"+g)}
+function rest(){G.en=cl(G.en+(G.medic?60:40),0,100);nextAct("Ты восстановил силы.")}
+function promo(){G.hype+=6;var m=Math.round(100*(1+G.hype/100));G.money+=m;G.en=cl(G.en-10,0,100);nextAct("Хайп +6, спонсоры принесли "+m+" 💰")}
+function buy(w,c){G[w]=1;G.money-=c;M=w==="coach"?"Тренер нанят: прокачка +50%.":"Медик в команде: отдых эффективнее.";save();render()}
+function resetAll(){if(confirm("Начать новую карьеру?")){try{localStorage.removeItem("oc3")}catch(e){}G=null;render()}}
+function apply(fx){for(var k in fx){if(G.st[k]!==undefined)G.st[k]=cl(G.st[k]+fx[k],0,100);else if(k==="en")G.en=cl(G.en+fx[k],0,100);else G[k]=Math.max(0,G[k]+fx[k])}}
+function evShow(){E=EV[ri(0,EV.length-1)];$("app").innerHTML='<h2>Событие</h2><div class="card"><p>'+E[0]+'</p>'+E[1].map(function(c,i){return '<button class="btn" onclick="evPick('+i+')">'+c[0]+'</button>'}).join("")+'</div>'}
+function evPick(i){var c=E[1][i];apply(c[1]);M="Ты выбрал: "+c[0];save();render()}
+function showRank(){var h='<h2>Рейтинг: '+WC[G.wc]+'</h2><div class="card">';G.t.forEach(function(e,i){var me=e.me;h+='<div class="top" style="padding:7px 0;border-bottom:1px solid var(--line)'+(me?';color:var(--gold);font-weight:800':'')+'"><span>'+(i===0?'👑 ЧЕМП':'#'+i)+' '+(me?G.name+' (ты)':e.n)+'</span><span>'+(me?G.w+'-'+G.l:e.w+'-'+e.l)+'</span></div>'});$("app").innerHTML=h+'</div><p style="color:var(--muted);font-size:12px">Игровой рейтинг и характеристики условные, не официальные.</p><button class="btn" onclick="render()">← Назад</button>'}
+function showNews(){$("app").innerHTML='<h2>📰 Новости дивизиона</h2><div class="card">'+G.news.map(function(n){return '<p style="margin:0;padding:9px 0;border-bottom:1px solid var(--line)">'+n+'</p>'}).join("")+'</div><button class="btn" onclick="render()">← Назад</button>'}
+function simAI(){for(var k=0;k<2;k++){var i=ri(0,13),j=i+ri(1,2);if(j>15)continue;var a=G.t[i],b=G.t[j];if(a.me||b.me)continue;var sa=0,sb=0;S6.forEach(function(x){sa+=a.s[x];sb+=b.s[x]});sa+=ri(0,90);sb+=ri(0,90);var m=R()<.5?"нокаутом":"решением судей";
+  if(sb>sa){a.l++;b.w++;G.t[i]=b;G.t[j]=a;news(i===0?b.n+" отобрал пояс у "+a.n+" "+m+"!":b.n+" победил "+a.n+" "+m+" и поднялся в рейтинге")}else{a.w++;b.l++;news(i===0?a.n+" защитил пояс, победив "+b.n+" "+m:a.n+" победил "+b.n+" "+m)}}renum()}
+/* ---- бой ---- */
+var MV=[[["Джеб-кросс","str","s"],["Лоу-кик","kick","s"],["Тейкдаун","wr","t"],["Защита и контр","def","c"]],
+[["Колени и локти","str","s"],["Бросок","wr","t"],["Выйти из клинча","def","c"]],
+[["Ground&Pound","str","s"],["Болевой / удушение","bjj","u"],["Встать","wr","t"]],
+[["Вылезти из-под","wr","t"],["Треугольник / гильотина","bjj","u"],["Закрыться","def","c"]]];
+var PN=["Стойка","Клинч","Ты сверху","Ты снизу"],PR=[["s","s","s","c","t"],["t","t","s","c","u"],["u","t","u","s","c"],["s","t","u","c","s"]];
+function fightStart(){
+  var mi=G.t.findIndex(function(e){return e.me}),oi;
+  if(mi===0)oi=ri(1,5);else if(mi===1)oi=0;else oi=ri(Math.max(1,mi-3),Math.min(15,mi+1));if(oi===mi)oi=mi-1;
+  F={o:G.t[oi],r:1,x:0,pos:0,hp:100,ohp:100,st:100,ost:100,rdm:0,rdo:0,mw:0,ow:0,log:"Бой начался!",done:0,intro:1};fightRender();
+}
+function hb(n,hp,st){return '<b>'+n+'</b><div class="bar"><i style="width:'+Math.max(0,hp)+'%;background:var(--red)"></i></div><div class="bar" style="height:5px"><i style="width:'+st+'%;background:var(--blue)"></i></div>'}
+function fightRender(){
+  var o=F.o,t=o.rank===0?"ЧЕМПИОН":"#"+o.rank,h;
+  if(F.intro){
+    h='<h2 class="center">'+(o.rank===0?"Титульный бой":"Бой")+'</h2><div class="card center"><div class="row" style="justify-content:space-around">'+av(G.look,95)+'<span class="tag">VS</span>'+av(o.look,95)+'</div><div class="top"><b>'+G.name+'</b><b>'+o.n+'</b></div><div class="top"><span>'+G.w+'-'+G.l+'</span><span>'+t+' · '+o.w+'-'+o.l+'</span></div></div><div class="card">';
+    S6.forEach(function(k){var a=Math.round(G.st[k]),b=Math.round(o.s[k]);h+='<div class="top"><b class="'+(a>=b?'gold':'')+'">'+a+'</b><span>'+NM[k]+'</span><b class="'+(b>a?'gold':'')+'">'+b+'</b></div>'});
+    $("app").innerHTML=h+'</div><button class="btn main" onclick="F.intro=0;fightRender()">В клетку</button>';return;
+  }
+  if(F.done){$("app").innerHTML='<div class="card center"><h2>'+F.res+'</h2><p>'+F.log+'</p><p class="gold">'+F.reward+'</p><button class="btn main" onclick="F=null;render()">В зал</button></div>';return}
+  h='<div class="card"><div class="top"><span class="tag">Раунд '+F.r+'/3</span><span>Обмен '+(F.x+1)+'/3</span><b class="gold">'+PN[F.pos]+'</b></div><div class="row" style="justify-content:space-between;margin-top:10px"><div style="width:48%">'+hb(G.name,F.hp,F.st)+'</div><div style="width:48%;text-align:right">'+hb(o.n,F.ohp,F.ost)+'</div></div><div class="row" style="justify-content:space-around">'+av(G.look,70)+av(o.look,70)+'</div><p class="center">'+F.log+'</p><div class="center">Раунды: '+F.mw+' — '+F.ow+'</div></div>';
+  MV[F.pos].forEach(function(m,i){h+='<button class="btn" onclick="ex('+i+')">'+m[0]+' <small>('+NM[m[1]]+')</small></button>'});
+  $("app").innerHTML=h;
+}
+function tdOK(a,b,ta,tb){return ta==="t"&&(tb==="s"?a+6>b:tb==="c"?a>b+4:tb==="t"?a>b:a>b-10)}
+function ex(mi){
+  var pos=F.pos,m=MV[pos][mi],ol=MV[[0,1,3,2][pos]],pt=PR[F.o.sty][ri(0,4)],om=ol.filter(function(x){return x[2]===pt})[0]||ol[ri(0,ol.length-1)];
+  var p=G.st[m[1]]*(.6+.4*F.st/100)+ri(0,30),q=F.o.s[om[1]]*(.6+.4*F.ost/100)+ri(0,30),d=p-q,mt=m[2],ot=om[2],dm=0,dO=0,np=pos,fin=0,tx="Ты: "+m[0]+". Соперник: "+om[0]+". ";
+  F.st=cl(F.st-(mt==="c"?-6:Math.max(4,13-G.st.cdo/12)),0,100);F.ost=cl(F.ost-(ot==="c"?-6:Math.max(4,13-F.o.s.cdo/12)),0,100);
+  var mtd=tdOK(p,q,mt,ot),otd=tdOK(q,p,ot,mt);
+  if(mt==="s"&&!otd)dO=ot==="s"?Math.max(0,d+10)*.35:ot==="c"?Math.max(0,d-8)*.3:Math.max(0,d)*.3;
+  if(ot==="s"&&!mtd)dm=mt==="s"?Math.max(0,-d+10)*.35:mt==="c"?Math.max(0,-d-12)*.3:Math.max(0,-d)*.3;
+  if(mt==="c"&&ot==="s"&&d>0)dO=d*.2;
+  if(ot==="c"&&mt==="s"&&d<0)dm+=-d*.2;
+  if(mtd){np=pos===3?0:2;tx+=pos===3?"Ты вылез из-под соперника! ":"Тейкдаун! "}
+  else if(otd){np=pos===2?0:3;tx+=pos===2?"Соперник поднялся! ":"Соперник провёл тейкдаун! "}
+  else if(pos===1&&(mt==="c"||ot==="c"))np=0;
+  if(dO>0)tx+="Твоё попадание: −"+Math.round(dO)+". ";if(dm>0)tx+="Тебя задели: −"+Math.round(dm)+". ";
+  F.ohp-=dO;F.hp-=dm;F.rdm+=dO;F.rdo+=dm;
+  if(mt==="u"&&R()*100<cl(d+8,0,55))fin=1;else if(ot==="u"&&R()*100<cl(-d+8,0,45)*.7)fin=-1;
+  if(!fin&&F.ohp<=0)fin=2;if(!fin&&F.hp<=0)fin=-2;
+  if(fin)return fightEnd(fin>0,fin===1?"Ты заставил соперника сдаться в раунде "+F.r+"!":fin===2?"Нокаут! Соперник не поднялся в раунде "+F.r+".":fin===-1?"Тебя заставили сдаться в раунде "+F.r+".":"Тебя нокаутировали в раунде "+F.r+".");
+  F.pos=np;F.log=tx;F.x++;
+  if(F.x>=3){
+    var w=F.rdm>F.rdo?1:F.rdm<F.rdo?0:R()<.5?1:0;w?F.mw++:F.ow++;F.log+=" Раунд "+F.r+" за "+(w?"тобой.":"соперником.");
+    if(F.r>=3){var win=F.mw>F.ow;return fightEnd(win,"Решение судей: "+(win?"победа":"поражение")+" ("+F.mw+"-"+F.ow+").")}
+    F.r++;F.x=0;F.pos=0;F.rdm=0;F.rdo=0;F.st=cl(F.st+20,0,100);F.ost=cl(F.ost+20,0,100);
+  }
+  fightRender();
+}
+function fightEnd(win,log){
+  var o=F.o,mi=G.t.findIndex(function(e){return e.me}),oi=o.rank,rw;F.done=1;F.log=log;
+  if(win){
+    var g=Math.round((400+(16-Math.max(oi,1))*40)*(1+G.hype/200));G.w++;o.l++;G.money+=g;G.hype+=8+(oi<mi?6:0);if(oi<mi){G.t.splice(mi,1);G.t.splice(oi,0,{me:1})}
+    if(mi===0){G.dfs=(G.dfs||0)+1;news(G.name+" защитил пояс, победив "+o.n+" ("+G.dfs+"-я защита)")}else if(oi===0){G.dfs=0;news(G.name+" победил "+o.n+" и стал чемпионом дивизиона!")}else news(G.name+" победил "+o.n+" и поднялся в рейтинге");
+    F.res="ПОБЕДА";rw="+"+g+" 💰"+(oi===0?" · Ты новый чемпион!":"");
+  }else{
+    G.l++;o.w++;G.money+=100;G.hype=Math.max(0,G.hype-5);
+    if(mi===0){G.t.splice(oi,1);G.t.unshift(o);news(o.n+" отобрал пояс у "+G.name+"!")}else{if(mi<15){var x=G.t[mi+1];G.t[mi+1]=G.t[mi];G.t[mi]=x}news(o.n+" победил "+G.name)}
+    F.res="ПОРАЖЕНИЕ";rw="+100 💰";
+  }
+  simAI();F.reward=rw+" · "+(G.champ?"Ты чемпион (защит: "+(G.dfs||0)+")":"Рейтинг #"+G.rank);
+  G.camp=5;G.en=Math.max(G.en,50);M=win?"Отличный бой! Смотри новости и готовься к следующему.":"Проанализируй ошибки и тренируйся усерднее.";save();fightRender();
+}
+render();
+</script>
+</body>
+</html>
